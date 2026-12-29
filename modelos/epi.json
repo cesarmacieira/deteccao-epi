@@ -1,0 +1,264 @@
+{
+  "classes": [
+    "capacete",
+    "sem_capacete",
+    "colete",
+    "sem_colete",
+    "pessoa"
+  ],
+  "limiares": {
+    "capacete": 0.24,
+    "sem_capacete": 0.345,
+    "colete": 0.366,
+    "sem_colete": 0.419,
+    "pessoa": 0.601
+  },
+  "modelo": "RF-DETR Medium",
+  "treino": "misto",
+  "metricas": {
+    "teste": {
+      "fotos": 175,
+      "mAP50": 0.8897,
+      "mAP50_95": 0.5177,
+      "por_classe": {
+        "capacete": {
+          "AP50": 0.9845,
+          "precisao": 0.8326,
+          "recall": 0.9947,
+          "f1": 0.9065,
+          "acertos": 378,
+          "alarmes_falsos": 76,
+          "perdidos": 2,
+          "ic95": {
+            "precisao": [
+              0.781,
+              0.881
+            ],
+            "recall": [
+              0.987,
+              1.0
+            ],
+            "f1": [
+              0.874,
+              0.935
+            ]
+          }
+        },
+        "sem_capacete": {
+          "AP50": 0.7714,
+          "precisao": 0.7895,
+          "recall": 0.7895,
+          "f1": 0.7895,
+          "acertos": 15,
+          "alarmes_falsos": 4,
+          "perdidos": 4,
+          "ic95": {
+            "precisao": [
+              0.583,
+              1.0
+            ],
+            "recall": [
+              0.5,
+              0.95
+            ],
+            "f1": [
+              0.545,
+              0.933
+            ]
+          }
+        },
+        "colete": {
+          "AP50": 0.9381,
+          "precisao": 0.8054,
+          "recall": 0.9319,
+          "f1": 0.8641,
+          "acertos": 178,
+          "alarmes_falsos": 43,
+          "perdidos": 13,
+          "ic95": {
+            "precisao": [
+              0.724,
+              0.881
+            ],
+            "recall": [
+              0.89,
+              0.968
+            ],
+            "f1": [
+              0.81,
+              0.912
+            ]
+          }
+        },
+        "sem_colete": {
+          "AP50": 0.7872,
+          "precisao": 0.6913,
+          "recall": 0.8047,
+          "f1": 0.7437,
+          "acertos": 103,
+          "alarmes_falsos": 46,
+          "perdidos": 25,
+          "ic95": {
+            "precisao": [
+              0.562,
+              0.802
+            ],
+            "recall": [
+              0.717,
+              0.878
+            ],
+            "f1": [
+              0.644,
+              0.825
+            ]
+          }
+        },
+        "pessoa": {
+          "AP50": 0.9671,
+          "precisao": 0.9401,
+          "recall": 0.9128,
+          "f1": 0.9263,
+          "acertos": 377,
+          "alarmes_falsos": 24,
+          "perdidos": 36,
+          "ic95": {
+            "precisao": [
+              0.911,
+              0.965
+            ],
+            "recall": [
+              0.88,
+              0.942
+            ],
+            "f1": [
+              0.905,
+              0.946
+            ]
+          }
+        }
+      },
+      "falta_por_pessoa": {
+        "capacete": {
+          "precisao": 0.7895,
+          "recall": 0.7895,
+          "f1": 0.7895,
+          "acertos": 15,
+          "alarmes_falsos": 4,
+          "perdidos": 4,
+          "ic95": {
+            "precisao": [
+              0.583,
+              1.0
+            ],
+            "recall": [
+              0.5,
+              0.95
+            ],
+            "f1": [
+              0.545,
+              0.933
+            ]
+          }
+        },
+        "colete": {
+          "precisao": 0.6913,
+          "recall": 0.8047,
+          "f1": 0.7437,
+          "acertos": 103,
+          "alarmes_falsos": 46,
+          "perdidos": 25,
+          "ic95": {
+            "precisao": [
+              0.562,
+              0.803
+            ],
+            "recall": [
+              0.72,
+              0.88
+            ],
+            "f1": [
+              0.646,
+              0.822
+            ]
+          }
+        }
+      },
+      "alerta_por_foto": {
+        "precisao": 0.7802,
+        "recall": 0.8554,
+        "f1": 0.8161,
+        "acertos": 71,
+        "alarmes_falsos": 20,
+        "perdidos": 12,
+        "ic95": {
+          "precisao": [
+            0.695,
+            0.865
+          ],
+          "recall": [
+            0.778,
+            0.927
+          ],
+          "f1": [
+            0.748,
+            0.872
+          ]
+        }
+      }
+    },
+    "externo": {
+      "fotos": 266,
+      "fotos_calibracao": 266,
+      "iou_minimo": 0.3,
+      "por_classe": {
+        "capacete": {
+          "AP": 0.9499,
+          "precisao": 0.9439,
+          "recall": 0.8744,
+          "f1": 0.9078,
+          "acertos": 522,
+          "alarmes_falsos": 31,
+          "perdidos": 75,
+          "ic95": {
+            "precisao": [
+              0.92,
+              0.965
+            ],
+            "recall": [
+              0.844,
+              0.905
+            ],
+            "f1": [
+              0.887,
+              0.928
+            ]
+          }
+        },
+        "sem_capacete": {
+          "AP": 0.9363,
+          "precisao": 0.9711,
+          "recall": 0.8375,
+          "f1": 0.8994,
+          "acertos": 773,
+          "alarmes_falsos": 23,
+          "perdidos": 150,
+          "ic95": {
+            "precisao": [
+              0.958,
+              0.983
+            ],
+            "recall": [
+              0.803,
+              0.867
+            ],
+            "f1": [
+              0.878,
+              0.918
+            ]
+          }
+        }
+      }
+    },
+    "latencia_cpu_ms": 200.0
+  }
+}

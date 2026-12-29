@@ -1,0 +1,57 @@
+{
+  "problemas_encontrados": {
+    "real": {
+      "imagem_corrompida": 0,
+      "imagem_sem_caixas": 0,
+      "caixa_degenerada": 1,
+      "copias_removidas": 7,
+      "fotos_em_grupos_quase_iguais": 19
+    },
+    "sintetico": {
+      "imagem_corrompida": 0,
+      "imagem_sem_caixas": 8
+    }
+  },
+  "conjuntos": {
+    "treino_real": {
+      "imagens": 845,
+      "caixas": {
+        "capacete": 1763,
+        "sem_capacete": 91,
+        "colete": 951,
+        "sem_colete": 625,
+        "pessoa": 1956
+      }
+    },
+    "treino_sintetico": {
+      "imagens": 1000,
+      "caixas": {
+        "capacete": 1576,
+        "sem_capacete": 813,
+        "colete": 1816,
+        "sem_colete": 567,
+        "pessoa": 2443
+      }
+    },
+    "validacao": {
+      "imagens": 179,
+      "caixas": {
+        "capacete": 387,
+        "sem_capacete": 19,
+        "colete": 195,
+        "sem_colete": 135,
+        "pessoa": 429
+      }
+    },
+    "teste": {
+      "imagens": 175,
+      "caixas": {
+        "capacete": 380,
+        "sem_capacete": 19,
+        "colete": 191,
+        "sem_colete": 128,
+        "pessoa": 413
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Treino e avaliação (Windows ou Linux com GPU NVIDIA). Instale com:
+#   uv pip install -r requirements-treino.txt --index-strategy unsafe-best-match
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+rfdetr[train,onnx]==1.14.0
+albumentations==2.0.8
+matplotlib==3.11.2
+ImageHash==5.0.3
+pyarrow==26.0.1
+pytest==9.2.0
+onnx==1.24.0
+pycocotools==2.0.11

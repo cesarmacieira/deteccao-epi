@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+runs/
+*.part
+relatorios/piores_erros.jpg
+relatorios/amostras_*.jpg
+modelos/*.pkl
