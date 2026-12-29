@@ -93,3 +93,29 @@ def test_ap_igual_ao_cocoeval():
     e = COCOeval(gt, gt.loadRes(dets), "bbox")
     e.evaluate(), e.accumulate(), e.summarize()
     assert M.ap(nossos) == pytest.approx(e.stats[1], abs=0.01)
+
+
+def test_conteudo_resolve_referencias_cruzadas_e_figuras_existem():
+    from epi import conteudo as T
+    s = T.montar()
+    assert [x["numero"] for x in s.values()] == [str(n) for n in range(1, 9)]
+    assert "{" not in str([x["blocos"] for x in s.values()]).replace("{}", "")
+    for x in s.values():
+        for b in x["blocos"]:
+            if b[0] == "figura":
+                assert (T.REL / b[3]).exists(), b[3]
+
+
+def test_citacoes_e_referencias_batem():
+    import re
+    from epi import conteudo as T
+    texto = " ".join(str(b) for x in T.montar().values() for b in x["blocos"]).replace("*", "")
+    citados = {a.strip().split(";")[0].replace(" et al.", "").upper()
+               for g in re.findall(r"\(([^()]*?\d{4}\]?)\)", texto) for a in re.findall(r"([A-Z][\w ]+?(?: et al\.)?(?:; \w+)?), \[?\d{4}", g)}
+    entradas = [r.replace("*", "") for r in T.referencias()]
+    for c in citados:
+        assert any(r.upper().startswith(c) for r in entradas), c
+    for r in entradas:
+        assert any(r.upper().startswith(c) for c in citados), r[:60]
+    autores = [r.split(". ")[0].upper() for r in entradas]
+    assert autores == sorted(autores)

@@ -180,7 +180,6 @@ def fig_comparacao(ap_teste: dict, destino: Path) -> None:
     ax.set_ylim(0, 1.08)
     ax.set_yticks([])
     eixo(ax)
-    ax.set_title("AP50 no teste com fotos reais, por tipo de treino", loc="left", color=TINTA, pad=28)
     ax.legend(frameon=False, ncols=3, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=9)
     fig.tight_layout()
     fig.savefig(destino)
@@ -200,6 +199,9 @@ def fig_pr(prev, fotos, limiares, destino: Path) -> None:
         ax.set(xlim=(0, 1.02), ylim=(0, 1.05), xlabel="recall")
         ax.set_title(c.replace("_", " "), loc="left", fontsize=10, color=TINTA)
         ax.grid(color=GRADE, lw=0.6)
+        ax.set_xticks([0, 0.5, 1])
+        for e in (ax.xaxis, ax.yaxis):
+            e.set_major_formatter(lambda v, _: f"{v:.1f}".replace(".", ","))
         eixo(ax)
     axs[0].set_ylabel("precisão")
     fig.tight_layout()
@@ -225,7 +227,6 @@ def fig_confusao(m: np.ndarray, destino: Path) -> None:
     ax.tick_params(length=0)
     for s in ax.spines.values():
         s.set_visible(False)
-    ax.set_title("Matriz de confusão no teste (contagem de caixas)", loc="left", color=TINTA)
     fig.tight_layout()
     fig.savefig(destino)
     plt.close(fig)

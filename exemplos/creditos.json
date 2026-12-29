@@ -3,24 +3,88 @@
     "titulo": "Dupla com capacete e colete",
     "autor": "U.S. Army Corps of Engineers Savannah District",
     "licenca": "domínio público",
-    "pagina": "https://commons.wikimedia.org/wiki/File:%22Smokeless_fire%22_restores_dredge_disposal_area_(12074853593).jpg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:%22Smokeless_fire%22_restores_dredge_disposal_area_(12074853593).jpg",
+    "tipo": "conforme",
+    "observe": "As duas pessoas usam capacete e colete."
   },
   "rua_sem_capacete.jpg": {
     "titulo": "Equipe de rua com colete e sem capacete",
     "autor": "Fons Heijnsbroek",
     "licenca": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Photo_free_download_of_Amsterdam_city;_people_are_watching_the_construction_activities_around_the_collapsed_quay_of_canal_Grimburgwal._Photo,_Fons_Heijnsbroek_-_street_photography_of_The_Netherlands_in_high_resolution.tif"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Photo_free_download_of_Amsterdam_city;_people_are_watching_the_construction_activities_around_the_collapsed_quay_of_canal_Grimburgwal._Photo,_Fons_Heijnsbroek_-_street_photography_of_The_Netherlands_in_high_resolution.tif",
+    "tipo": "falta",
+    "observe": "A equipe usa colete, mas não capacete. O sistema também avalia pedestres, porque não sabe quem é da obra."
   },
   "betoneira_sem_colete.jpg": {
     "titulo": "Concretagem com capacete e sem colete",
     "autor": "U.S. Navy photo by Mass Communication Specialist 2nd Class Michael Lindsey",
     "licenca": "domínio público",
-    "pagina": "https://commons.wikimedia.org/wiki/File:US_Navy_101211-N-4440L-025_Builder_Constructionman_Bianca_Manzanero,_left,_and_Builder_Constructionman_Haani_Leah.jpg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:US_Navy_101211-N-4440L-025_Builder_Constructionman_Bianca_Manzanero,_left,_and_Builder_Constructionman_Haani_Leah.jpg",
+    "tipo": "falta",
+    "observe": "Os capacetes são vistos, e o uniforme camuflado não é confundido com colete."
   },
   "demolicao.jpg": {
     "titulo": "Demolição, trabalhador de costas",
     "autor": "U.S. Army Corps of Engineers Savannah District",
     "licenca": "domínio público",
-    "pagina": "https://commons.wikimedia.org/wiki/File:%22Smokeless_fire%22_restores_dredge_disposal_area_(12074996376).jpg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:%22Smokeless_fire%22_restores_dredge_disposal_area_(12074996376).jpg",
+    "tipo": "conforme",
+    "observe": "Funciona também com a pessoa de costas e fumaça ao fundo."
+  },
+  "concretagem_mista.jpg": {
+    "titulo": "Concretagem com e sem colete",
+    "autor": "U.S. Navy, Jawad Dughmush",
+    "licenca": "domínio público",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Seabees_pour_concrete_for_a_Tension_Fabric_Structure_construction_project_(9453381).jpg",
+    "tipo": "erro",
+    "observe": "Separa quem está com colete de quem está sem. As duas pessoas ao fundo, encobertas, passam sem ser vistas."
+  },
+  "calcada_sem_capacete.jpg": {
+    "titulo": "Equipe com uma pessoa sem capacete",
+    "autor": "U.S. Navy, Bryant Chau",
+    "licenca": "domínio público",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Naval_Mobile_Construction_Battalion_5_Seabees_Place_Concrete_With_Philippines_Army_(9899721).jpg",
+    "tipo": "falta",
+    "observe": "Entre várias pessoas de capacete, aponta a que está com a cabeça descoberta, em primeiro plano."
+  },
+  "andaime_com_epi.jpg": {
+    "titulo": "Trabalhador distante, atrás de andaime",
+    "autor": "OathOn",
+    "licenca": "CC0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Construction_worker_on_scaffolding_during_Mountbatten_House_redevelopment,_Chatham,_Kent.jpg",
+    "tipo": "conforme",
+    "observe": "A pessoa é pequena e está entre as barras. Ainda assim, capacete e colete são vistos."
+  },
+  "montagem_em_altura.jpg": {
+    "titulo": "Montagem em altura, sem colete",
+    "autor": "U.S. Navy, Rob Aylward",
+    "licenca": "domínio público",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_Construction_workers_assemble_bleachers_aboard_USS_Bataan..jpg",
+    "tipo": "falta",
+    "observe": "Há cinto de segurança e capacete de escalada, mas não colete. A pessoa do alto é um caso para conferir de perto."
+  },
+  "pier_colete_salva_vidas.jpg": {
+    "titulo": "Obra no píer com colete salva-vidas",
+    "autor": "U.S. Navy, Amanda Hartjes",
+    "licenca": "domínio público",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Seabees_attached_to_Naval_Mobile_Construction_Battalion_4,_place_concrete_as_part_of_the_Malakal_Harbor_Improvements_Project_(7523774).jpg",
+    "tipo": "erro",
+    "observe": "O modelo erra: aceita o colete salva-vidas como colete de alta visibilidade e dá as pessoas como conformes."
+  },
+  "contraluz.jpg": {
+    "titulo": "Montagem contra a luz",
+    "autor": "U.S. Navy, Rob Aylward",
+    "licenca": "domínio público",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_Construction_workers_assemble_bleacher_scaffolding..jpg",
+    "tipo": "erro",
+    "observe": "Só há silhuetas. O modelo aponta faltas que a foto não permite confirmar e deixa pessoas de fora."
+  },
+  "concretagem.mp4": {
+    "titulo": "Vídeo: concretagem de pista, 3 segundos",
+    "autor": "U.S. Navy, Chance Hanson",
+    "licenca": "domínio público",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Northern_Viking_26_-_Seabees_Conduct_Airfield_Damage_Repair_(1021743).webm",
+    "tipo": "falta",
+    "observe": "Trecho cortado e reduzido do original. Duas pessoas sem colete viram ocorrência, e a de laranja fica conforme."
   }
 }

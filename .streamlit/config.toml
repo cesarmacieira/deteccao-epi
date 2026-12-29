@@ -1,5 +1,45 @@
 [server]
 maxUploadSize = 100
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#b84300"
+backgroundColor = "#f6f4ee"
+secondaryBackgroundColor = "#e9e6dc"
+textColor = "#1d1f21"
+linkColor = "#9a3800"
+borderColor = "#cfcabb"
+baseRadius = "6px"
+font = "Barlow, sans-serif"
+headingFont = "'Barlow Condensed', sans-serif"
+headingFontWeights = [700, 600, 600]
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/Barlow-Regular.ttf"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/Barlow-Italic.ttf"
+weight = 400
+style = "italic"
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/Barlow-SemiBold.ttf"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Barlow Condensed"
+url = "app/static/BarlowCondensed-SemiBold.ttf"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Barlow Condensed"
+url = "app/static/BarlowCondensed-Bold.ttf"
+weight = 700

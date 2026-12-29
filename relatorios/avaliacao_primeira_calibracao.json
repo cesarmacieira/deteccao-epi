@@ -1,0 +1,311 @@
+{
+  "vencedor": "misto",
+  "criterio": "maior mAP50 na validação (fotos reais)",
+  "comparacao_mAP50": {
+    "real": {
+      "validacao": {
+        "capacete": 0.9592,
+        "sem_capacete": 0.6986,
+        "colete": 0.9255,
+        "sem_colete": 0.8263,
+        "pessoa": 0.9705,
+        "media": 0.876
+      },
+      "teste": {
+        "capacete": 0.9764,
+        "sem_capacete": 0.768,
+        "colete": 0.9265,
+        "sem_colete": 0.7695,
+        "pessoa": 0.9768,
+        "media": 0.8835
+      }
+    },
+    "sintetico": {
+      "validacao": {
+        "capacete": 0.8897,
+        "sem_capacete": 0.4167,
+        "colete": 0.8854,
+        "sem_colete": 0.6823,
+        "pessoa": 0.8951,
+        "media": 0.7539
+      },
+      "teste": {
+        "capacete": 0.9275,
+        "sem_capacete": 0.5529,
+        "colete": 0.8595,
+        "sem_colete": 0.5737,
+        "pessoa": 0.8975,
+        "media": 0.7622
+      }
+    },
+    "misto": {
+      "validacao": {
+        "capacete": 0.9529,
+        "sem_capacete": 0.7553,
+        "colete": 0.8954,
+        "sem_colete": 0.8445,
+        "pessoa": 0.9692,
+        "media": 0.8835
+      },
+      "teste": {
+        "capacete": 0.9845,
+        "sem_capacete": 0.773,
+        "colete": 0.9381,
+        "sem_colete": 0.7882,
+        "pessoa": 0.9667,
+        "media": 0.8901
+      }
+    }
+  },
+  "limiares": {
+    "capacete": 0.576,
+    "sem_capacete": 0.562,
+    "colete": 0.366,
+    "sem_colete": 0.419,
+    "pessoa": 0.601
+  },
+  "teste": {
+    "fotos": 175,
+    "mAP50": 0.8897,
+    "mAP50_95": 0.5177,
+    "por_classe": {
+      "capacete": {
+        "AP50": 0.9845,
+        "precisao": 0.9612,
+        "recall": 0.9132,
+        "f1": 0.9366,
+        "acertos": 347,
+        "alarmes_falsos": 14,
+        "perdidos": 33,
+        "ic95": {
+          "precisao": [
+            0.932,
+            0.984
+          ],
+          "recall": [
+            0.869,
+            0.955
+          ],
+          "f1": [
+            0.91,
+            0.961
+          ]
+        }
+      },
+      "sem_capacete": {
+        "AP50": 0.7714,
+        "precisao": 0.9167,
+        "recall": 0.5789,
+        "f1": 0.7097,
+        "acertos": 11,
+        "alarmes_falsos": 1,
+        "perdidos": 8,
+        "ic95": {
+          "precisao": [
+            0.714,
+            1.0
+          ],
+          "recall": [
+            0.3,
+            0.824
+          ],
+          "f1": [
+            0.435,
+            0.9
+          ]
+        }
+      },
+      "colete": {
+        "AP50": 0.9381,
+        "precisao": 0.8054,
+        "recall": 0.9319,
+        "f1": 0.8641,
+        "acertos": 178,
+        "alarmes_falsos": 43,
+        "perdidos": 13,
+        "ic95": {
+          "precisao": [
+            0.724,
+            0.881
+          ],
+          "recall": [
+            0.89,
+            0.968
+          ],
+          "f1": [
+            0.81,
+            0.912
+          ]
+        }
+      },
+      "sem_colete": {
+        "AP50": 0.7872,
+        "precisao": 0.6913,
+        "recall": 0.8047,
+        "f1": 0.7437,
+        "acertos": 103,
+        "alarmes_falsos": 46,
+        "perdidos": 25,
+        "ic95": {
+          "precisao": [
+            0.562,
+            0.802
+          ],
+          "recall": [
+            0.717,
+            0.878
+          ],
+          "f1": [
+            0.644,
+            0.825
+          ]
+        }
+      },
+      "pessoa": {
+        "AP50": 0.9671,
+        "precisao": 0.9401,
+        "recall": 0.9128,
+        "f1": 0.9263,
+        "acertos": 377,
+        "alarmes_falsos": 24,
+        "perdidos": 36,
+        "ic95": {
+          "precisao": [
+            0.911,
+            0.965
+          ],
+          "recall": [
+            0.88,
+            0.942
+          ],
+          "f1": [
+            0.905,
+            0.946
+          ]
+        }
+      }
+    },
+    "falta_por_pessoa": {
+      "capacete": {
+        "precisao": 0.9167,
+        "recall": 0.5789,
+        "f1": 0.7097,
+        "acertos": 11,
+        "alarmes_falsos": 1,
+        "perdidos": 8,
+        "ic95": {
+          "precisao": [
+            0.714,
+            1.0
+          ],
+          "recall": [
+            0.3,
+            0.824
+          ],
+          "f1": [
+            0.435,
+            0.9
+          ]
+        }
+      },
+      "colete": {
+        "precisao": 0.6913,
+        "recall": 0.8047,
+        "f1": 0.7437,
+        "acertos": 103,
+        "alarmes_falsos": 46,
+        "perdidos": 25,
+        "ic95": {
+          "precisao": [
+            0.562,
+            0.803
+          ],
+          "recall": [
+            0.72,
+            0.88
+          ],
+          "f1": [
+            0.646,
+            0.822
+          ]
+        }
+      }
+    },
+    "alerta_por_foto": {
+      "precisao": 0.7778,
+      "recall": 0.8434,
+      "f1": 0.8092,
+      "acertos": 70,
+      "alarmes_falsos": 20,
+      "perdidos": 13,
+      "ic95": {
+        "precisao": [
+          0.692,
+          0.862
+        ],
+        "recall": [
+          0.762,
+          0.921
+        ],
+        "f1": [
+          0.743,
+          0.869
+        ]
+      }
+    }
+  },
+  "externo": {
+    "fotos": 532,
+    "iou_minimo": 0.3,
+    "por_classe": {
+      "capacete": {
+        "AP": 0.9572,
+        "precisao": 0.979,
+        "recall": 0.6167,
+        "f1": 0.7567,
+        "acertos": 745,
+        "alarmes_falsos": 16,
+        "perdidos": 463,
+        "ic95": {
+          "precisao": [
+            0.967,
+            0.99
+          ],
+          "recall": [
+            0.583,
+            0.651
+          ],
+          "f1": [
+            0.73,
+            0.782
+          ]
+        }
+      },
+      "sem_capacete": {
+        "AP": 0.9287,
+        "precisao": 0.9896,
+        "recall": 0.477,
+        "f1": 0.6437,
+        "acertos": 859,
+        "alarmes_falsos": 9,
+        "perdidos": 942,
+        "ic95": {
+          "precisao": [
+            0.981,
+            0.996
+          ],
+          "recall": [
+            0.436,
+            0.518
+          ],
+          "f1": [
+            0.606,
+            0.68
+          ]
+        }
+      }
+    }
+  },
+  "latencia_cpu_ms": 1379.0,
+  "tamanho_mb": 60.7
+}
