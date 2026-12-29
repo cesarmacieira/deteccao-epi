@@ -21,11 +21,11 @@ PDF, DOCX = T.REL / "relatorio_tecnico_epi.pdf", T.REL / "relatorio_tecnico_epi.
 
 
 def baixar_relatorio() -> None:
-    a, b = st.columns(2)
-    for col, arq, tipo in ((a, PDF, "application/pdf"),
-                           (b, DOCX, "application/vnd.openxmlformats-officedocument.wordprocessingml.document")):
+    par = st.container(key="par_relatorio")
+    for arq, tipo in ((PDF, "application/pdf"),
+                      (DOCX, "application/vnd.openxmlformats-officedocument.wordprocessingml.document")):
         if arq.exists():
-            col.download_button(f"Baixar relatório técnico ({arq.suffix[1:].upper()})", arq.read_bytes(), arq.name, tipo,
+            par.download_button(f"Baixar relatório técnico ({arq.suffix[1:].upper()})", arq.read_bytes(), arq.name, tipo,
                                 width="stretch", icon=":material/download:")
 
 
@@ -72,7 +72,7 @@ def _pacote() -> bytes:
 def exemplos() -> None:
     V.cabecalho("Exemplos para testar", "Baixe uma imagem e envie-a na página Analisar imagens para ver o caminho completo. "
                 "Nenhum dos exemplos foi usado no treino.")
-    a, b = st.columns(2)
+    a = b = st.container(key="par_exemplos")
     a.download_button("Baixar tudo (ZIP)", _pacote(), "exemplos_epi.zip", "application/zip", type="primary",
                       width="stretch", icon=":material/folder_zip:")
     if b.button("Ir para Analisar imagens", width="stretch", icon=":material/photo_camera:"):
@@ -86,10 +86,10 @@ def exemplos() -> None:
         if tipo == "erro":
             st.write("Estes casos mostram por que uma pessoa precisa confirmar o resultado.")
         itens = [k for k in cred if cred[k]["tipo"] == tipo]
-        for n in range(0, len(itens), 3):
-            for col, k in zip(st.columns(3), itens[n:n + 3]):
+        with st.container(key=f"grade_{tipo}"):
+            for k in itens:
                 c, arq = cred[k], T.RAIZ / "exemplos" / k
-                with col.container(border=True):
+                with st.container(border=True, key=f"cartao_{k.split('.')[0]}"):
                     if k.endswith(".mp4"):
                         st.video(str(arq), muted=True)
                     else:
@@ -104,18 +104,20 @@ def exemplos() -> None:
 
 def secao(s: dict) -> None:
     V.cabecalho(f"{s['numero']} {s['titulo']}")
-    if s["numero"] == "1":
-        baixar_relatorio()
-    blocos(s["blocos"])
+    with st.container(key="texto"):
+        if s["numero"] == "1":
+            baixar_relatorio()
+        blocos(s["blocos"])
 
 
 def referencias() -> None:
     V.cabecalho("Referências")
-    st.write("As referências e as citações seguem a ABNT NBR 6023 e a ABNT NBR 10520.")
-    for r in T.referencias():
-        # sem isto, o _ dos endereços vira itálico no Markdown
-        st.markdown(re.sub(r"https?://\S+?(?=\.? |$)", lambda m: f"<{m.group(0)}>", r))
-    baixar_relatorio()
+    with st.container(key="texto"):
+        st.write("As referências e as citações seguem a ABNT NBR 6023 e a ABNT NBR 10520.")
+        for r in T.referencias():
+            # sem isto, o _ dos endereços vira itálico no Markdown
+            st.markdown(re.sub(r"https?://\S+?(?=\.? |$)", lambda m: f"<{m.group(0)}>", r))
+        baixar_relatorio()
 
 
 @st.cache_data(show_spinner="Preparando o exemplo...")
@@ -129,8 +131,8 @@ def _etapas(_det, limiares: dict, arquivo: str):
         cor = "#666666" if i.classe == "pessoa" else "#cf222e" if i.classe.startswith("sem_") else "#1a7f37"
         d.rectangle(i.caixa, outline=cor, width=max(3, foto.width // 280))
     pessoas, exig = avaliar_cena(dets), ["capacete", "colete"]
-    return (foto, caixas, [{"objeto": T.nome(i.classe), "confiança": f"{100 * i.confianca:.0f}%",
-                            "limiar": f"{100 * limiares[i.classe]:.0f}%"} for i in dets],
+    return (foto, caixas, [{"Objeto": T.nome(i.classe).capitalize(), "Confiança": f"{100 * i.confianca:.0f}%",
+                            "Limiar": f"{100 * limiares[i.classe]:.0f}%"} for i in dets],
             desenhar(foto, pessoas, exig), [linha(n, p, exig) for n, p in enumerate(pessoas, 1)])
 
 
@@ -153,14 +155,14 @@ def como_funciona(det, meta: dict) -> None:
              "colete e tronco sem colete. Cada achado tem uma confiança, e só passa quem supera o limiar da classe. "
              "Cinza marca pessoa, verde marca EPI presente e vermelho marca falta.")
     st.image(caixas, width=620)
-    st.dataframe(objetos, hide_index=True, width=620)
+    V.tabela(objetos, 620)
 
     st.subheader("3. A regra decide a situação de cada pessoa")
     st.write("Cada item é ligado à pessoa mais compatível pela posição no corpo. Só há falta quando a cabeça ou o tronco "
              "descoberto aparece. Se a região está encoberta, a situação é \"a verificar\".")
     st.image(final, width=620)
     if pessoas:
-        st.dataframe(pessoas, hide_index=True, width=620)
+        V.tabela(pessoas, 620)
 
     st.subheader("4. Em vídeo, a falta precisa se repetir")
     st.write("O app analisa 2 quadros por segundo e acompanha cada pessoa. A falta só vira ocorrência se aparecer em pelo "

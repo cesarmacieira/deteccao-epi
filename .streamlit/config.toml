@@ -18,6 +18,13 @@ font = "Barlow, sans-serif"
 headingFont = "'Barlow Condensed', sans-serif"
 headingFontWeights = [700, 600, 600]
 
+[theme.sidebar]
+backgroundColor = "#1d1f21"
+secondaryBackgroundColor = "#34373a"
+textColor = "#f1efe9"
+primaryColor = "#ffc400"
+borderColor = "#4a4e52"
+
 [[theme.fontFaces]]
 family = "Barlow"
 url = "app/static/Barlow-Regular.ttf"

@@ -3,9 +3,10 @@ from __future__ import annotations
 
 from PIL import Image, ImageDraw, ImageFont
 
-from epi.regras import FALTA, Pessoa
+from epi.regras import FALTA, NAO_VISIVEL, OK, Pessoa
 
 CORES = {"conforme": "#1a7f37", "não conforme": "#cf222e", "verificar": "#9a6700"}
+ROTULO = {OK: "Presente", FALTA: "Falta", NAO_VISIVEL: "Não visível"}
 SIMBOLO = {"conforme": "OK", "não conforme": "FALTA", "verificar": "VER"}
 
 
@@ -36,5 +37,6 @@ def desenhar(imagem: Image.Image, pessoas: list[Pessoa], exigidos: list[str], id
 
 def linha(n: int, p: Pessoa, exigidos: list[str]) -> dict:
     """Linha da tabela de resultados."""
-    sit = {e: ("FALTA" if p.situacao[e] == FALTA else p.situacao[e]) for e in exigidos}
-    return {"pessoa": n, "situação": p.resultado(exigidos), **sit, "confiança": round(p.confianca, 2)}
+    res = p.resultado(exigidos)
+    return {"Pessoa": n, "Situação": "A verificar" if res == "verificar" else res.capitalize(),
+            **{e.capitalize(): ROTULO[p.situacao[e]] for e in exigidos}, "Confiança": f"{100 * p.confianca:.0f}%"}
