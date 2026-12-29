@@ -1,6 +1,8 @@
 # Detecção de EPI (piloto)
 
 Aponta, em fotos e vídeos curtos, quem está sem capacete ou sem colete refletivo e gera um relatório.
+App no ar: https://deteccao-epi.streamlit.app
+
 Usa um RF-DETR Medium ajustado com dados públicos. O app roda em CPU, sem PyTorch.
 
 ## Resultados
