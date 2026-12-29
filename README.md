@@ -25,13 +25,13 @@ Fotos de exemplo em domínio público ou CC0. Créditos em [creditos.json](exemp
 
 ### 1.1 Problema
 
-No Brasil, a organização deve fornecer o equipamento de proteção individual (EPI) adequado ao risco e exigir seu uso (Brasil, 2025). Na construção, a vestimenta de alta visibilidade, o colete ou outro meio no tórax e nas costas é obrigatório em áreas de movimentação de veículos e cargas (Brasil, 2026). Conferir isso por observação direta ou revendo imagens toma tempo e cobre só parte do turno.
+No Brasil, a organização deve fornecer o equipamento de proteção individual (EPI) adequado ao risco e exigir seu uso (Brasil, 2025). Na construção, é obrigatório usar vestimenta de alta visibilidade, colete ou outro meio, no tórax e nas costas, em áreas de movimentação de veículos e cargas (Brasil, 2026). Conferir isso por observação direta ou revendo imagens toma tempo e cobre só parte do turno.
 
 ### 1.2 Objetivos
 
 O objetivo geral é apontar, em fotos e vídeos curtos, pessoas sem capacete ou sem colete, para que um responsável confira cada caso. Os objetivos específicos são:
 
-- treinar um detector de objetos com dados públicos e licença declarada;
+- treinar um detector de objetos com dados públicos e de licença declarada;
 - medir o desempenho somente em fotos reais que não participaram do treino;
 - comparar o treino com fotos reais, com imagens sintéticas e com as duas;
 - transformar as detecções em uma situação por pessoa, com regra explícita;
@@ -63,13 +63,13 @@ As anotações das duas primeiras bases foram convertidas para cinco classes: ca
 
 - leitura e verificação de cada imagem e de cada caixa anotada;
 - descarte de caixas sem área ou repetidas (1 caso na base real);
-- cálculo de uma assinatura visual (*hash* perceptual) por foto, para achar imagens iguais ou quase iguais: 7 cópias foram removidas e 19 fotos parecidas ficaram presas ao mesmo conjunto;
+- cálculo de uma assinatura visual (*hash* perceptual) por foto, para achar imagens iguais ou quase iguais: 7 cópias foram removidas e 19 fotos parecidas foram mantidas no mesmo conjunto;
 - redução das imagens sintéticas para até 1.280 pixels no maior lado;
 - conferência visual de amostras anotadas.
 
 ### 2.3 Divisão dos conjuntos
 
-As fotos reais foram separadas em 70% para treino, 15% para validação e 15% para teste. Entre 3.000 sorteios, foi escolhido o que melhor manteve a proporção de cada classe. Fotos quase iguais nunca se repartem entre conjuntos, o que evitaria uma medida otimista. A Tabela 1 mostra o resultado.
+As fotos reais foram separadas em 70% para treino, 15% para validação e 15% para teste. Entre 3.000 sorteios, foi escolhido o que melhor manteve a proporção de cada classe. Fotos quase iguais ficam sempre no mesmo conjunto, para evitar uma medida otimista. A Tabela 1 mostra o resultado.
 
 **Tabela 1 – Imagens e caixas anotadas por conjunto**
 
@@ -82,7 +82,7 @@ As fotos reais foram separadas em 70% para treino, 15% para validação e 15% pa
 
 Fonte: elaboração própria (2026).
 
-O ponto fraco é a classe sem capacete: há só 19 casos no teste e 19 na validação. Por isso o projeto usa também a terceira base, com muito mais cabeças descobertas.
+O ponto fraco é a classe sem capacete: há só 19 casos no teste e 19 na validação. Por isso, o projeto usa também a terceira base, com muito mais cabeças descobertas.
 
 ## 3 Método
 
@@ -112,11 +112,11 @@ Fonte: elaboração própria (2026).
 
 ![Desempenho na validação ao longo do treinamento](relatorios/aprendizado.png)
 
-Fonte: elaboração própria (2026). mAP50 medido em fotos reais ao fim de cada época. O ponto marca a época de maior mAP50-95, a que foi guardada.
+Fonte: elaboração própria (2026). mAP50 medido em fotos reais ao fim de cada época. O ponto marca a época de maior mAP50-95, cujo modelo foi guardado.
 
 ### 3.3 Limiar de confiança
 
-Uma detecção só é aceita se a confiança passar do limiar da classe. Cada limiar é o que dá o maior F1 nas fotos de calibração. Os valores são: capacete, 0,24; sem capacete, 0,34; colete, 0,37; sem colete, 0,42; pessoa, 0,60. Caixas repetidas sobre o mesmo item são unidas, e entre "com" e "sem" no mesmo lugar fica a de maior confiança.
+Uma detecção só é aceita se a confiança passar do limiar da classe. Cada limiar é o que dá o maior F1 nas fotos de calibração. Os valores são: capacete, 0,24; sem capacete, 0,34; colete, 0,37; sem colete, 0,42; pessoa, 0,60. Caixas repetidas sobre o mesmo item são unidas e, entre "com" e "sem" no mesmo lugar, fica a de maior confiança.
 
 ### 3.4 Regra de conformidade
 
@@ -136,7 +136,7 @@ Fonte: elaboração própria (2026).
 
 ![Da foto à situação de cada pessoa](relatorios/passo_a_passo.jpg)
 
-Fonte: elaboração própria (2026), sobre foto do U.S. Navy (Lindsey, 2010), em domínio público. À esquerda, a foto original. Ao centro, os objetos aceitos pelo modelo. À direita, a situação por pessoa.
+Fonte: elaboração própria (2026), sobre foto da U.S. Navy (Lindsey, 2010), em domínio público. À esquerda, a foto original. Ao centro, os objetos aceitos pelo modelo. À direita, a situação por pessoa.
 
 ### 3.5 Análise de vídeo
 
@@ -160,7 +160,7 @@ A medida usa o mesmo arquivo de modelo e o mesmo código do aplicativo.
 
 ### 4.2 Métricas
 
-O Quadro 4 explica as medidas. Uma detecção é considerada certa quando a classe confere e a caixa coincide com a anotada em pelo menos 50% (IoU de 0,5), critério usual na área (Lin *et al.*, 2014). No teste externo o mínimo é 30%, porque aquela base marca a cabeça inteira, e não só o capacete.
+O Quadro 4 explica as medidas. Uma detecção é considerada certa quando a classe confere e a caixa coincide com a anotada em pelo menos 50% (IoU de 0,5), critério usual na área (Lin *et al.*, 2014). No teste externo, o mínimo é 30%, porque aquela base marca a cabeça inteira, e não só o capacete.
 
 **Quadro 4 – Medidas de desempenho**
 
@@ -168,10 +168,10 @@ O Quadro 4 explica as medidas. Uma detecção é considerada certa quando a clas
 |---|---|
 | Precisão | Dos avisos dados, quantos estavam certos? |
 | *Recall* | Dos casos existentes, quantos foram encontrados? |
-| F1 | Qual o equilíbrio entre precisão e *recall*? |
-| AP50 e mAP50 | Qual a qualidade da detecção em todos os limiares, por classe e na média? |
+| F1 | Qual é o equilíbrio entre precisão e *recall*? |
+| AP50 e mAP50 | Qual é a qualidade da detecção em todos os limiares, por classe e na média? |
 | mAP50-95 | O mesmo, exigindo caixas cada vez mais exatas |
-| IC de 95% | Entre que valores a medida varia ao reamostrar as fotos? |
+| IC de 95% | Entre quais valores a medida varia ao reamostrar as fotos? |
 
 Fonte: elaboração própria (2026).
 
@@ -211,7 +211,7 @@ No teste, o modelo escolhido teve mAP50 de 0,890 e mAP50-95 de 0,518. A Tabela 3
 
 **Tabela 3 – Desempenho no teste, em 175 fotos reais**
 
-| Classe | Precisão | Recall | IC de 95% do recall | F1 | Casos reais |
+| Classe | Precisão | *Recall* | IC de 95% do *recall* | F1 | Casos reais |
 |---|---|---|---|---|---|
 | Capacete | 83% | 99% | 99% a 100% | 0,91 | 380 |
 | Sem capacete | 79% | 79% | 50% a 95% | 0,79 | 19 |
@@ -227,9 +227,9 @@ A falta de colete é o ponto mais fraco: 31% dos avisos não conferem com a anot
 
 ![Matriz de confusão no teste, em número de caixas](relatorios/matriz_confusao.png)
 
-Fonte: elaboração própria (2026). Nas linhas, o que foi anotado. Nas colunas, o que o modelo apontou. "Nada ali" são avisos sem objeto anotado.
+Fonte: elaboração própria (2026). Nas linhas, o que foi anotado. Nas colunas, o que o modelo apontou. "Nada ali" reúne os avisos sem objeto anotado.
 
-**Figura 5 – Precisão e recall em cada limiar, no teste**
+**Figura 5 – Precisão e *recall* em cada limiar, no teste**
 
 ![Precisão e recall em cada limiar, no teste](relatorios/curvas_pr.png)
 
@@ -245,7 +245,7 @@ Na base externa, com 923 cabeças descobertas, o sistema encontrou 84% das falta
 
 **Tabela 4 – Desempenho no teste externo, em 266 fotos reais**
 
-| Classe | Precisão | Recall | IC de 95% do recall | F1 | Casos reais |
+| Classe | Precisão | *Recall* | IC de 95% do *recall* | F1 | Casos reais |
 |---|---|---|---|---|---|
 | Capacete | 94% | 87% | 84% a 90% | 0,91 | 597 |
 | Sem capacete | 97% | 84% | 80% a 87% | 0,90 | 923 |
@@ -263,7 +263,7 @@ Cada imagem leva cerca de 0,2 segundo no processador do computador de desenvolvi
 - o sistema é um piloto de apoio: cada ocorrência precisa ser confirmada por uma pessoa;
 - pessoas pequenas, distantes ou encobertas são mais difíceis de avaliar;
 - o colete salva-vidas pode ser aceito como colete de alta visibilidade, como mostra um dos exemplos;
-- nenhuma foto veio de câmera fixa do local de uso, e o desempenho lá pode ser menor;
+- nenhuma foto veio de câmera fixa do local de uso, e o desempenho nesse local pode ser menor;
 - a análise de vídeo foi conferida em um trecho real de 3 segundos, sem medida de acerto em mais filmagens;
 - há anotações erradas na base real, o que afeta sobretudo as medidas de colete;
 - o teste principal tem apenas 19 casos sem capacete.
@@ -287,7 +287,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Para refazer o treino são necessários uma placa NVIDIA com cerca de 12 GB livres e os pacotes de requirements-treino.txt. As etapas do Quadro 5 são executadas em ordem.
+Para refazer o treino, são necessários uma placa NVIDIA com cerca de 12 GB livres e os pacotes de requirements-treino.txt. As etapas do Quadro 5 são executadas em ordem.
 
 **Quadro 5 – Etapas de processamento**
 

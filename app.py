@@ -150,7 +150,7 @@ def analisar() -> None:
             fig = go.Figure([go.Bar(x=serie["segundo"], y=serie[s], name=s, marker_color=CORES[s])
                              for s in ("não conforme", "verificar", "conforme")])
             fig.update_layout(barmode="stack", height=280, margin=dict(l=0, r=0, t=30, b=0), hovermode="x unified",
-                              legend=dict(orientation="h", y=1.15), xaxis_title="segundo", yaxis_title="pessoas")
+                              legend=dict(orientation="h", y=1.15), xaxis_title="segundo", yaxis_title="pessoas", separators=",.")
             fig.update_yaxes(dtick=max(1, int(serie["pessoas"].max()) // 5))
             st.plotly_chart(fig, width="stretch")
             linhas = [{"pessoa": o.pessoa, "falta": o.epi, "início (s)": round(o.inicio, 1), "fim (s)": round(o.fim, 1),

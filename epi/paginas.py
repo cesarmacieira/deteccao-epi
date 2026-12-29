@@ -70,8 +70,8 @@ def _pacote() -> bytes:
 
 
 def exemplos() -> None:
-    V.cabecalho("Exemplos para testar", "Baixe uma imagem e envie na página Analisar imagens para ver o caminho completo. "
-                "Nenhuma delas foi usada no treino.")
+    V.cabecalho("Exemplos para testar", "Baixe uma imagem e envie-a na página Analisar imagens para ver o caminho completo. "
+                "Nenhum dos exemplos foi usado no treino.")
     a, b = st.columns(2)
     a.download_button("Baixar tudo (ZIP)", _pacote(), "exemplos_epi.zip", "application/zip", type="primary",
                       width="stretch", icon=":material/folder_zip:")
@@ -171,8 +171,8 @@ def como_funciona(det, meta: dict) -> None:
 
     st.subheader("Quanto ele acerta")
     f, x = a["teste"]["alerta_por_foto"], a["externo"]["por_classe"]["sem_capacete"]
-    V.placas([("das fotos com falta encontradas", T.pct(f["recall"]), "neutra"),
-              ("dos alertas de foto corretos", T.pct(f["precisao"]), "neutra"),
-              ("das cabeças descobertas encontradas, em outra base", T.pct(x["recall"]), "neutra")])
+    V.placas([("das fotos com falta foram encontradas", T.pct(f["recall"]), "neutra"),
+              ("dos alertas de foto estavam corretos", T.pct(f["precisao"]), "neutra"),
+              ("das cabeças descobertas foram encontradas, em outra base", T.pct(x["recall"]), "neutra")])
     st.write("Os detalhes estão em Resultados, e os cuidados de uso, em Limitações e uso responsável.")
     baixar_relatorio()

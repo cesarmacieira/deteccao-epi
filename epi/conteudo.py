@@ -15,7 +15,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 REL = RAIZ / "relatorios"
 TITULO = "Detecção de equipamentos de proteção individual em imagens"
 SUBTITULO = "verificação de capacete e colete em canteiros de obras"
-AUTOR, LOCAL, ANO = "César Macieira", "Brasil", "2026"
+AUTOR, ANO = "César Macieira", "2026"
 PROPRIA = f"elaboração própria ({ANO})"
 REPO = "https://github.com/cesarmacieira/deteccao-epi"
 APP = "https://deteccao-epi.streamlit.app"
@@ -47,7 +47,7 @@ def linha_medida(rotulo: str, v: dict) -> list[str]:
             num(v["f1"], 2), mil(v["acertos"] + v["perdidos"])]
 
 
-MEDIDAS = ["", "Precisão", "Recall", "IC de 95% do recall", "F1", "Casos reais"]
+MEDIDAS = ["", "Precisão", "*Recall*", "IC de 95% do *recall*", "F1", "Casos reais"]
 
 
 def montar() -> dict[str, dict]:
@@ -61,13 +61,13 @@ def montar() -> dict[str, dict]:
     s["introducao"] = {"titulo": "Introdução", "blocos": [
         ("h", "Problema"),
         ("p", "No Brasil, a organização deve fornecer o equipamento de proteção individual (EPI) adequado ao risco e "
-              "exigir seu uso (Brasil, 2025). Na construção, a vestimenta de alta visibilidade, o colete ou outro meio "
-              "no tórax e nas costas é obrigatório em áreas de movimentação de veículos e cargas (Brasil, 2026). "
+              "exigir seu uso (Brasil, 2025). Na construção, é obrigatório usar vestimenta de alta visibilidade, colete ou "
+              "outro meio, no tórax e nas costas, em áreas de movimentação de veículos e cargas (Brasil, 2026). "
               "Conferir isso por observação direta ou revendo imagens toma tempo e cobre só parte do turno."),
         ("h", "Objetivos"),
         ("p", "O objetivo geral é apontar, em fotos e vídeos curtos, pessoas sem capacete ou sem colete, para que um "
               "responsável confira cada caso. Os objetivos específicos são:"),
-        ("lista", ["treinar um detector de objetos com dados públicos e licença declarada;",
+        ("lista", ["treinar um detector de objetos com dados públicos e de licença declarada;",
                    "medir o desempenho somente em fotos reais que não participaram do treino;",
                    "comparar o treino com fotos reais, com imagens sintéticas e com as duas;",
                    "transformar as detecções em uma situação por pessoa, com regra explícita;",
@@ -97,20 +97,20 @@ def montar() -> dict[str, dict]:
                    f"descarte de caixas sem área ou repetidas ({pr['caixa_degenerada']} caso na base real);",
                    "cálculo de uma assinatura visual (*hash* perceptual) por foto, para achar imagens iguais ou "
                    f"quase iguais: {pr['copias_removidas']} cópias foram removidas e "
-                   f"{pr['fotos_em_grupos_quase_iguais']} fotos parecidas ficaram presas ao mesmo conjunto;",
+                   f"{pr['fotos_em_grupos_quase_iguais']} fotos parecidas foram mantidas no mesmo conjunto;",
                    "redução das imagens sintéticas para até 1.280 pixels no maior lado;",
                    "conferência visual de amostras anotadas."]),
         ("h", "Divisão dos conjuntos"),
         ("p", "As fotos reais foram separadas em 70% para treino, 15% para validação e 15% para teste. Entre 3.000 "
-              "sorteios, foi escolhido o que melhor manteve a proporção de cada classe. Fotos quase iguais nunca se "
-              "repartem entre conjuntos, o que evitaria uma medida otimista. A {divisao} mostra o resultado."),
+              "sorteios, foi escolhido o que melhor manteve a proporção de cada classe. Fotos quase iguais ficam "
+              "sempre no mesmo conjunto, para evitar uma medida otimista. A {divisao} mostra o resultado."),
         ("tabela", "divisao", "Imagens e caixas anotadas por conjunto",
          ["Conjunto", "Imagens", *[nome(c).capitalize() for c in CLASSES]],
          [[r, mil(conj[k]["imagens"]), *[mil(conj[k]["caixas"][c]) for c in CLASSES]] for r, k in (
              ("Treino, fotos reais", "treino_real"), ("Treino, sintéticas", "treino_sintetico"),
              ("Validação", "validacao"), ("Teste", "teste"))], PROPRIA),
         ("p", f"O ponto fraco é a classe sem capacete: há só {conj['teste']['caixas']['sem_capacete']} casos no teste "
-              f"e {conj['validacao']['caixas']['sem_capacete']} na validação. Por isso o projeto usa também a "
+              f"e {conj['validacao']['caixas']['sem_capacete']} na validação. Por isso, o projeto usa também a "
               "terceira base, com muito mais cabeças descobertas."),
     ]}
 
@@ -133,12 +133,12 @@ def montar() -> dict[str, dict]:
             ["Equipamento e duração", "Placa NVIDIA RTX 5090 Laptop; de 11 a 20 minutos por treino"],
             ["Semente aleatória", "42"]], PROPRIA),
         ("figura", "aprendizado", "Desempenho na validação ao longo do treinamento", "aprendizado.png", PROPRIA,
-         "mAP50 medido em fotos reais ao fim de cada época. O ponto marca a época de maior mAP50-95, a que foi guardada."),
+         "mAP50 medido em fotos reais ao fim de cada época. O ponto marca a época de maior mAP50-95, cujo modelo foi guardado."),
         ("h", "Limiar de confiança"),
         ("p", "Uma detecção só é aceita se a confiança passar do limiar da classe. Cada limiar é o que dá o maior F1 "
               "nas fotos de calibração. Os valores são: "
               + "; ".join(f"{nome(c)}, {num(lim[c], 2)}" for c in CLASSES) + ". Caixas repetidas sobre o mesmo item "
-              "são unidas, e entre \"com\" e \"sem\" no mesmo lugar fica a de maior confiança."),
+              "são unidas e, entre \"com\" e \"sem\" no mesmo lugar, fica a de maior confiança."),
         ("h", "Regra de conformidade"),
         ("p", "Cada capacete, colete ou falta é ligado a uma pessoa pela posição: a cabeça na parte de cima do corpo e o "
               "tronco no meio. A situação segue o {regra}. O sistema só aponta falta quando **vê** a cabeça ou o "
@@ -148,7 +148,7 @@ def montar() -> dict[str, dict]:
             ["Não conforme", "A cabeça ou o tronco foi visto sem o EPI exigido"],
             ["A verificar", "A região está encoberta ou fora do quadro: não há prova de uso nem de falta"]], PROPRIA),
         ("figura", "passos", "Da foto à situação de cada pessoa", "passo_a_passo.jpg",
-         f"{PROPRIA}, sobre foto do U.S. Navy (Lindsey, 2010), em domínio público",
+         f"{PROPRIA}, sobre foto da U.S. Navy (Lindsey, 2010), em domínio público",
          "À esquerda, a foto original. Ao centro, os objetos aceitos pelo modelo. À direita, a situação por pessoa."),
         ("h", "Análise de vídeo"),
         ("p", "O vídeo é lido a 2 quadros por segundo, até 60 segundos. As pessoas são acompanhadas de um quadro para "
@@ -172,15 +172,15 @@ def montar() -> dict[str, dict]:
         ("h", "Métricas"),
         ("p", "O {metricas} explica as medidas. Uma detecção é considerada certa quando a classe confere e a caixa "
               "coincide com a anotada em pelo menos 50% (IoU de 0,5), critério usual na área (Lin *et al.*, 2014). No "
-              f"teste externo o mínimo é {pct(x['iou_minimo'])}, porque aquela base marca a cabeça inteira, e não só o "
+              f"teste externo, o mínimo é {pct(x['iou_minimo'])}, porque aquela base marca a cabeça inteira, e não só o "
               "capacete."),
         ("quadro", "metricas", "Medidas de desempenho", ["Medida", "Pergunta que responde"], [
             ["Precisão", "Dos avisos dados, quantos estavam certos?"],
             ["*Recall*", "Dos casos existentes, quantos foram encontrados?"],
-            ["F1", "Qual o equilíbrio entre precisão e *recall*?"],
-            ["AP50 e mAP50", "Qual a qualidade da detecção em todos os limiares, por classe e na média?"],
+            ["F1", "Qual é o equilíbrio entre precisão e *recall*?"],
+            ["AP50 e mAP50", "Qual é a qualidade da detecção em todos os limiares, por classe e na média?"],
             ["mAP50-95", "O mesmo, exigindo caixas cada vez mais exatas"],
-            ["IC de 95%", "Entre que valores a medida varia ao reamostrar as fotos?"]], PROPRIA),
+            ["IC de 95%", "Entre quais valores a medida varia ao reamostrar as fotos?"]], PROPRIA),
         ("p", "Os intervalos de confiança (IC) vêm de 2.000 reamostragens das fotos, técnica conhecida como *bootstrap* "
               "(Efron; Tibshirani, 1993)."),
         ("h", "Revisão da calibração"),
@@ -213,8 +213,8 @@ def montar() -> dict[str, dict]:
               "Parte dessas divergências vem de fotos anotadas de forma errada na própria base. Para falta de "
               f"capacete, o teste tem só {sc['acertos'] + sc['perdidos']} casos, e o intervalo é largo."),
         ("figura", "confusao", "Matriz de confusão no teste, em número de caixas", "matriz_confusao.png", PROPRIA,
-         "Nas linhas, o que foi anotado. Nas colunas, o que o modelo apontou. \"Nada ali\" são avisos sem objeto anotado."),
-        ("figura", "curvas", "Precisão e recall em cada limiar, no teste", "curvas_pr.png", PROPRIA,
+         "Nas linhas, o que foi anotado. Nas colunas, o que o modelo apontou. \"Nada ali\" reúne os avisos sem objeto anotado."),
+        ("figura", "curvas", "Precisão e *recall* em cada limiar, no teste", "curvas_pr.png", PROPRIA,
          "O ponto marca o limiar do aplicativo. As curvas são traçadas antes da união final de caixas repetidas, "
          "que aumenta a precisão da classe sem capacete."),
         ("h", "Alerta por foto"),
@@ -237,7 +237,7 @@ def montar() -> dict[str, dict]:
         ("lista", ["o sistema é um piloto de apoio: cada ocorrência precisa ser confirmada por uma pessoa;",
                    "pessoas pequenas, distantes ou encobertas são mais difíceis de avaliar;",
                    "o colete salva-vidas pode ser aceito como colete de alta visibilidade, como mostra um dos exemplos;",
-                   "nenhuma foto veio de câmera fixa do local de uso, e o desempenho lá pode ser menor;",
+                   "nenhuma foto veio de câmera fixa do local de uso, e o desempenho nesse local pode ser menor;",
                    "a análise de vídeo foi conferida em um trecho real de 3 segundos, sem medida de acerto em mais filmagens;",
                    "há anotações erradas na base real, o que afeta sobretudo as medidas de colete;",
                    f"o teste principal tem apenas {sc['acertos'] + sc['perdidos']} casos sem capacete."]),
@@ -258,7 +258,7 @@ def montar() -> dict[str, dict]:
     s["reproducao"] = {"titulo": "Como reproduzir", "blocos": [
         ("p", f"O código, os pesos do modelo e as medidas estão em {REPO}. Para abrir o aplicativo, com Python 3.12:"),
         ("codigo", "pip install -r requirements.txt\nstreamlit run app.py"),
-        ("p", "Para refazer o treino são necessários uma placa NVIDIA com cerca de 12 GB livres e os pacotes de "
+        ("p", "Para refazer o treino, são necessários uma placa NVIDIA com cerca de 12 GB livres e os pacotes de "
               "requirements-treino.txt. As etapas do {etapas} são executadas em ordem."),
         ("quadro", "etapas", "Etapas de processamento", ["Comando", "O que faz"], [
             ["python 01_obter_dados.py", "Baixa as três bases e confere a soma SHA-256"],

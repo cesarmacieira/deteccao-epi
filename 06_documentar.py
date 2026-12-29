@@ -161,7 +161,7 @@ def figura(doc, bloco) -> None:
     p = par(doc, al=AL.CENTER, linha=1, prox=True)
     p.add_run().add_picture(str(T.REL / arq), width=Cm(11 if "confusao" in arq else 16))
     img = p._p.find(".//" + qn("wp:docPr"))
-    img.set("descr", f"{titulo}. {nota}")
+    img.set("descr", f"{titulo}. {nota}".replace("*", ""))
     par(doc, f"Fonte: {fonte}.", AL.LEFT, linha=1, tam=10, antes=4, depois=0 if nota else 12, prox=bool(nota))
     if nota:
         par(doc, f"Nota: {nota}", AL.LEFT, linha=1, tam=10, depois=12)
@@ -211,8 +211,7 @@ def relatorio(destino: Path) -> None:
     par(doc, T.AUTOR.upper(), AL.CENTER, negrito=True)
     par(doc, f"{T.TITULO.upper()}:", AL.CENTER, negrito=True, antes=230)
     par(doc, T.SUBTITULO, AL.CENTER)
-    par(doc, T.LOCAL, AL.CENTER, antes=300)
-    par(doc, T.ANO, AL.CENTER)
+    par(doc, T.ANO, AL.CENTER, antes=320)
     p = par(doc, T.AUTOR.upper(), AL.CENTER)
     p.paragraph_format.page_break_before = True
     par(doc, f"{T.TITULO.upper()}:", AL.CENTER, negrito=True, antes=170)
@@ -220,8 +219,7 @@ def relatorio(destino: Path) -> None:
     p = par(doc, "Relatório técnico do projeto-piloto de detecção de capacete e colete, com dados, método, validação, "
                  "resultados e limitações.", linha=1, antes=50)
     p.paragraph_format.left_indent = Cm(8)
-    par(doc, T.LOCAL, AL.CENTER, antes=250)
-    par(doc, T.ANO, AL.CENTER)
+    par(doc, T.ANO, AL.CENTER, antes=270)
 
     # Resumo, listas e sumário
     texto, chaves = T.resumo()
@@ -326,7 +324,7 @@ def readme(destino: Path) -> None:
             elif b[0] == "codigo":
                 s.append(f"```\n{b[1]}\n```")
             elif b[0] == "figura":
-                s += [f"**{b[1]} – {b[2]}**", f"![{b[2]}](relatorios/{b[3]})", f"Fonte: {b[4]}." + (f" {b[5]}" if b[5] else "")]
+                s += [f"**{b[1]} – {b[2]}**", f"![{b[2].replace('*', '')}](relatorios/{b[3]})", f"Fonte: {b[4]}." + (f" {b[5]}" if b[5] else "")]
             else:
                 s += [f"**{b[1]} – {b[2]}**", tabela(b[3], b[4]), f"Fonte: {b[5]}."]
     s += ["## Referências", *T.referencias(), "## Licenças de terceiros",
